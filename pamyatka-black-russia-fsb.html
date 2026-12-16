@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d16">
+<title>Памятка — Black Russia | ФСБ</title>
+<style>
+:root{--bg:#080c14;--panel:#111a29;--line:#26364d;--text:#eef4ff;--muted:#9aabc2;--blue:#36a5ff;--red:#f05262;--green:#32c88a;--gold:#e7b85b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#17243a 0,#080c14 52%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:24px 16px 18px;text-align:center;border-bottom:1px solid #26364d;background:linear-gradient(120deg,#101a2b,#080c14)}
+h1{font-size:clamp(26px,7vw,42px);letter-spacing:2px;margin:0;font-weight:900}header p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.wrap{max-width:1050px;margin:auto;padding:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+input{flex:1;min-width:190px;background:#0d1522;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);font:inherit;outline:none}
+input:focus{border-color:var(--blue)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.tab{border:1px solid var(--line);background:#101a29;color:var(--text);padding:11px 14px;border-radius:11px;white-space:nowrap;font-weight:700;cursor:pointer}
+.tab.active{background:#12375a;border-color:var(--blue);box-shadow:0 0 0 1px #36a5ff33}
+.summary{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:5px 2px 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:10px}
+.card{background:linear-gradient(145deg,#131e2e,#0e1623);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.card summary{list-style:none;cursor:pointer;padding:14px;display:flex;gap:10px;align-items:flex-start}
+.card summary::-webkit-details-marker{display:none}
+.num{flex:0 0 auto;background:#1a3551;color:#8fd0ff;border:1px solid #2c5b83;border-radius:8px;padding:4px 7px;font-size:12px;font-weight:800}
+.name{font-weight:750;flex:1}
+.arrow{color:var(--muted);transition:transform .2s}.card[open] .arrow{transform:rotate(180deg)}
+.body{border-top:1px solid var(--line);padding:12px 14px 15px;color:#cbd7e8;white-space:pre-line}
+.penalty{color:#ffd27a;font-weight:800}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{text-align:center;color:#72849c;padding:25px 10px 35px;font-size:12px}
+@media(min-width:700px){.wrap{padding:22px}.tools{margin-top:16px}}
+</style>
+</head>
+<body>
+<header>
+<h1>ПАМЯТКА</h1>
+<p>BLACK RUSSIA • ФСБ • УК РФ • КоАП РФ • Процессуальный кодекс</p>
+</header>
+<main class="wrap">
+<div class="tools">
+<input id="search" type="search" placeholder="Поиск по статьям и нарушениям…" autocomplete="off">
+</div>
+<nav class="tabs" id="tabs" aria-label="Разделы памятки"></nav>
+<div class="summary"><span id="sectionTitle"></span><span id="count"></span></div>
+<section class="cards" id="cards"></section>
+</main>
+<footer>Знай закон — будь сильнее!<br>Игровая памятка Black Russia. Содержание основано на предоставленном файле.</footer>
+<script>
+const DATA = {"uk": {"title": "УК РФ", "items": [{"num": "Статья 1", "name": "Нанесение телесных повреждений гражданскому лицу", "body": "Наказание: 1 год."}, {"num": "Статья 2", "name": "Нанесение телесных повреждений госслужащему", "body": "Наказание: 2 года."}, {"num": "Статья 3", "name": "Убийство гражданского лица", "body": "Наказание: 4 года."}, {"num": "Статья 4", "name": "Убийство государственного служащего", "body": "Наказание: 5 лет."}, {"num": "Статья 5", "name": "Попытка угона транспортного средства", "body": "Наказание: 1 год."}, {"num": "Статья 6", "name": "Угон транспортного средства", "body": "Наказание: 2 года."}, {"num": "Статья 7", "name": "Использование наркотических веществ", "body": "Наказание: 2 года."}, {"num": "Статья 8", "name": "Приобретение, хранение, передача, сбыт наркотиков", "body": "Наказание: 3 года."}, {"num": "Статья 9", "name": "Ношение и использование оружия без лицензии", "body": "Наказание: 2 года."}, {"num": "Статья 10", "name": "Незаконное приобретение, передача, сбыт оружия", "body": "Наказание: 3 года."}, {"num": "Статья 11", "name": "Проникновение на частную территорию", "body": "Наказание: 2 года."}, {"num": "Статья 12", "name": "Проникновение на территорию закрытого объекта (ВЧ, ФСИН)", "body": "Наказание: 4 года."}, {"num": "Статья 13", "name": "Помеха работе правоохранительных органов", "body": "Наказание: 1 год."}, {"num": "Статья 14", "name": "Неподчинение сотруднику правоохранительных органов", "body": "Наказание: 2 года."}, {"num": "Статья 15", "name": "Попытка или дача взятки госслужащему", "body": "Наказание: 2 года."}, {"num": "Статья 16", "name": "Получение взятки госслужащим", "body": "Наказание: 5 лет."}, {"num": "Статья 17", "name": "Ограбление гражданского или госслужащего", "body": "Наказание: 3 года."}, {"num": "Статья 18", "name": "Похищение или захват гражданского либо госслужащего", "body": "Наказание: 3 года."}, {"num": "Статья 19", "name": "Деятельность членов ОПГ", "body": "Наказание: 4 года."}, {"num": "Статья 20", "name": "Организация, призыв к совершению или исполнение теракта", "body": "Наказание: 6 лет."}]}, "federal": {"title": "Федеральные постановления", "items": [{"num": "ФП 1.1", "name": "Нарушение должностных полномочий", "body": "Раздел: Федеральные органы.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 1.2", "name": "Оскорбление граждан", "body": "Раздел: Федеральные органы.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 1.3", "name": "Нахождение в казино или на Б/У рынке в рабочее время", "body": "Раздел: Федеральные органы.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 1.4", "name": "Использование оружия в личных целях", "body": "Раздел: Федеральные органы.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 1.5", "name": "Нахождение в розыске", "body": "Раздел: Федеральные органы.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 1.6", "name": "Сотрудничество с криминальными организациями", "body": "Раздел: Федеральные органы.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 1.7", "name": "Ношение запрещённых аксессуаров", "body": "Раздел: Федеральные органы.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 1.8", "name": "Хранение и использование запрещённых веществ", "body": "Раздел: Федеральные органы.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 2.1", "name": "Нарушение ценовой политики выдачи лицензий", "body": "Раздел: Правительство.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 2.2", "name": "Освобождение заключённых вне территории КПЗ или территории свиданий ФСИН", "body": "Раздел: Правительство.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 3.1", "name": "Использование транспорта / маяков / сирен в личных целях", "body": "Раздел: ГИБДД и УМВД.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 3.2", "name": "Объявление розыска не по УК или без причины", "body": "Раздел: ГИБДД и УМВД.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 3.3", "name": "Препятствие правосудию / проверке", "body": "Раздел: ГИБДД и УМВД.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 4.1", "name": "Использование фракционного транспорта в личных целях", "body": "Раздел: Армия.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 4.2", "name": "Оставление территории воинской части в форме без причины", "body": "Раздел: Армия.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 4.3", "name": "Открытие огня без причины за пределами воинской части", "body": "Раздел: Армия.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 5.1", "name": "Освобождение заключённых без причины", "body": "Раздел: ФСИН.\nПоложение приведено по памятке на изображении."}, {"num": "ФП 5.2", "name": "Неадекватное поведение в адрес заключённых", "body": "Раздел: ФСИН.\nПоложение приведено по памятке на изображении."}]}, "process": {"title": "Процессуальный кодекс", "items": [{"num": "Статья 6", "name": "Порядок задержания", "body": "Сотрудник обязан:\n1. Представиться гражданину.\n2. Назвать причину задержания.\n3. Объяснить основание ограничения свободы.\n4. При необходимости применить наручники.\n5. Провести первичный осмотр.\n6. Доставить задержанного в соответствующее учреждение."}, {"num": "Статья 8", "name": "Права задержанного", "body": "Задержанный имеет право:\n1. Знать причину задержания.\n2. Знать, в чём его подозревают.\n3. Требовать адвоката.\n4. Пользоваться правом не свидетельствовать против себя.\n5. Обжаловать действия сотрудников.\n6. Получить информацию о доказательствах в предусмотренном порядке.\n7. Требовать соблюдения своих законных прав."}, {"num": "Статья 10", "name": "Основания для ареста", "body": "Арест производится при наличии предусмотренных правилами сервера оснований и достаточных доказательств причастности гражданина к правонарушению."}, {"num": "Статья 11", "name": "Порядок оформления ареста", "body": "Сотрудник обязан:\n1. Установить личность гражданина.\n2. Проверить основания для привлечения к ответственности.\n3. Разъяснить права.\n4. Оформить необходимые документы.\n5. Сообщить причину ареста.\n6. Передать гражданина в место содержания под стражей."}]}, "koap": {"title": "КоАП РФ", "items": [{"num": "Статья 1", "name": "Нарушение правил дорожного движения, вызвавшее повреждение транспортных средств", "body": "Наказание: штраф 30 000 рублей и изъятие водительского удостоверения."}, {"num": "Статья 2", "name": "Парковка транспортного средства в неположенном месте", "body": "Наказание: штраф 10 000 рублей."}, {"num": "Статья 3", "name": "Движение на транспортном средстве в неположенном месте (тротуар, газон)", "body": "Наказание: штраф 15 000 рублей."}, {"num": "Статья 4", "name": "Порча муниципального имущества (скамейки, столбы, остановки)", "body": "Наказание: штраф 10 000 рублей."}, {"num": "Статья 5", "name": "Создание аварийной ситуации на дороге (AFK на дороге)", "body": "Наказание: штраф 15 000 рублей."}, {"num": "Статья 6", "name": "Передвижение пешком по проезжей части", "body": "Наказание: штраф 10 000 рублей."}, {"num": "Статья 7", "name": "Невыполнение требований сотрудника ДПС", "body": "Наказание: штраф 5 000 рублей."}, {"num": "Статья 8", "name": "Ложный вызов сотрудников (скорая помощь, правоохранительные органы)", "body": "Наказание: штраф 5 000 рублей."}, {"num": "Статья 9", "name": "Оскорбление государственного служащего", "body": "Наказание: штраф 5 000 рублей."}]}};
+const order = ["process","uk","koap","federal"];
+const labels = {process:"Процессуальный кодекс",uk:"УК РФ",koap:"КоАП РФ",federal:"Федеральные постановления"};
+let active = "process";
+const tabs = document.getElementById("tabs"), cards = document.getElementById("cards");
+const search = document.getElementById("search");
+function renderTabs(){
+  tabs.innerHTML="";
+  order.forEach(key=>{
+    const b=document.createElement("button"); b.className="tab"+(active===key?" active":"");
+    b.textContent=labels[key]; b.onclick=()=>{active=key;renderTabs();renderCards();}; tabs.appendChild(b);
+  });
+}
+function renderCards(){
+  const q=search.value.trim().toLocaleLowerCase("ru");
+  const list=(DATA[active]?.items||[]).filter(x=>(x.num+" "+x.name+" "+x.body).toLocaleLowerCase("ru").includes(q));
+  document.getElementById("sectionTitle").textContent=labels[active];
+  document.getElementById("count").textContent=`Показано: ${list.length} из ${(DATA[active]?.items||[]).length}`;
+  cards.innerHTML="";
+  if(!list.length){cards.innerHTML='<div class="empty">Ничего не найдено. Измени запрос поиска.</div>';return;}
+  list.forEach(item=>{
+    const d=document.createElement("details");d.className="card";
+    const s=document.createElement("summary");
+    const n=document.createElement("span");n.className="num";n.textContent=item.num;
+    const name=document.createElement("span");name.className="name";name.textContent=item.name;
+    const arrow=document.createElement("span");arrow.className="arrow";arrow.textContent="⌄";
+    s.append(n,name,arrow);
+    const body=document.createElement("div");body.className="body";
+    const text=item.body||"";
+    if(text.startsWith("Наказание:")){
+      const p=document.createElement("span");p.className="penalty";p.textContent=text;
+      body.appendChild(p);
+    }else body.textContent=text;
+    d.append(s,body);cards.appendChild(d);
+  });
+}
+search.addEventListener("input",renderCards);
+renderTabs();renderCards();
+</script>
+</body>
+</html>
